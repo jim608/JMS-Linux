@@ -11,9 +11,9 @@ JMS is a Jellyfin client for x86_64 Linux. Connect to your server to browse your
 | Channel | Version | Install |
 | --- | --- | --- |
 | Stable `stable` | 0.11.1-jms.51+56 | [JMS.flatpakref](https://jim608.github.io/JMS-Linux/JMS.flatpakref) |
-| Prerelease `beta` | [0.12.1-jms.73+84](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.73) | [JMS-beta.flatpakref](https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref) |
+| Prerelease `beta` | [0.12.1-jms.74+85](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.74) | [JMS-beta.flatpakref](https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref) |
 
-Choose Stable for everyday use. Choose Beta to try the updated interface and in-app channel instructions. `.73` is the first release on the signed `beta` update feed. Prereleases may have bugs. Both channels use Flatpak and GNOME Platform 50.
+Choose Stable for everyday use. If you joined the signed beta channel with .73, you can update directly to .74. Existing preferences take priority over older settings for the same account. Changes to the rendering mode now affect JMS only. Both channels require Flatpak and GNOME Platform 50.
 
 **Installed .72 from a standalone bundle?** Install `JMS-beta.flatpakref` once to join the beta feed. The `.72` bundle also used the `stable` branch, so the branch name alone cannot identify your update source. Stable installations stay on their existing channel.
 
@@ -50,11 +50,11 @@ flatpak update --user com.jim608.jms//stable
 flatpak update --user com.jim608.jms//beta
 ```
 
-In `.73`, open **Settings → About → JMS Flatpak updates** to check the running branch, check the current source for updates, or choose **Switch to…**. Confirm to open the installer, finish in the software center and reopen JMS. If the update check has no result yet, try again later or use the software center. If the installer does not open, copy the suggested terminal command. In-app Flatpak update prompts only apply to your current branch.
+In `.74`, open **Settings → About → JMS Flatpak updates** to check the running branch, check the current source for updates, or choose **Switch to…**. Confirm to open the installer, finish in the software center and reopen JMS. If the update check has no result yet, try again later or use the software center. If the installer does not open, copy the suggested terminal command. In-app Flatpak update prompts only apply to your current branch.
 
 ## Standalone bundles and older releases
 
-For a manual installation, download the `-x86_64-signed.flatpak` file, `jms-release.gpg` and `SHA256SUMS.txt` from the [.73 release](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.73) into the same directory. Run the checks below there. Continue only if both the installer and the public key show `OK`.
+For a manual installation, download the `-x86_64-signed.flatpak` file, `jms-release.gpg` and `SHA256SUMS.txt` from the [.74 release](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.74) into the same directory. Run the checks below there. Continue only if both the installer and the public key show `OK`.
 
 ```sh
 echo 'e708e8459f4be5143ce6cfa20ca69a0b3a10b8ecc248b006354d36e57ecc02d3  jms-release.gpg' | sha256sum --check -
@@ -62,7 +62,7 @@ sha256sum --check --ignore-missing SHA256SUMS.txt
 ```
 
 ```sh
-flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.73-x86_64-signed.flatpak
+flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.74-x86_64-signed.flatpak
 ```
 
 - [.72 prerelease](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.72) · [.72 app source](https://github.com/jim608/JMS-Android/tree/6ff29bb9ec06a57daeea8ca95ca678e704b6792a)
@@ -72,9 +72,9 @@ Physical desktop and Steam Deck upgrades, compatibility with older user data, sy
 
 ## Source and licensing
 
-JMS is an independently maintained fork of [Fladder](https://github.com/DonutWare/Fladder), distributed under [GPLv3](https://github.com/jim608/JMS-Android/blob/810f590e5e355c5500aff7164b875b3308eb0c04/LICENSE). The shared app is developed on the [JMS-Android jms branch](https://github.com/jim608/JMS-Android/tree/jms).
+JMS is an independently maintained fork of [Fladder](https://github.com/DonutWare/Fladder), distributed under [GPLv3](https://github.com/jim608/JMS-Android/blob/e475f619598d5e79e21e0350c71c8bdc0a769ac8/LICENSE). The shared app is developed on the [JMS-Android jms branch](https://github.com/jim608/JMS-Android/tree/jms).
 
-- [.73 app source](https://github.com/jim608/JMS-Android/tree/810f590e5e355c5500aff7164b875b3308eb0c04) · [.73 source archives, native dependency materials and licenses](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.73)
+- [.74 app source](https://github.com/jim608/JMS-Android/tree/e475f619598d5e79e21e0350c71c8bdc0a769ac8) · [.74 source archives, native dependency materials and licenses](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.74)
 - [.51 full corresponding source, reconstruction tool and licensing](https://jim608.github.io/JMS-Linux/?lang=en#sources) · [.51 source manifest and SHA256](https://jim608.github.io/JMS-Linux/sources.json) · [Public verification key](https://jim608.github.io/JMS-Linux/flatpak/repo/jms-release.gpg)
 
 [Steam Deck test build and controller guide](https://github.com/jim608/JMS-SteamDeck) · [Windows](https://github.com/jim608/JMS-Desktop) · [Android](https://github.com/jim608/JMS-Android) · [Android TV](https://github.com/jim608/JMS-Android-TV)
