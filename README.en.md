@@ -4,11 +4,11 @@
 
 JMS is a Jellyfin client for x86_64 Linux. Connect to your own server to browse your library, play videos and adjust subtitles. If your server has Seerr configured, you can also request titles and track requests in JMS.
 
-## Interface updates in .71
+## Interface updates in .72
 
-- The play button stays clear of the timeline in short windows. Scroll to reach the other controls.
-- Cards without artwork give priority to the title when text is enlarged. Favorites, playlists, live TV and the offline deletion prompt now fit narrower windows.
-- Opening an empty photo album no longer triggers an error. Clearing a search on the on-screen keyboard also discards results that arrive late.
+- The navigation bar stays at the top of Home, clear of the **Resume** button. Its labels stay readable as you scroll.
+- Changing display scaling on a high-resolution monitor keeps the desktop navigation layout. You can still choose TV mode manually.
+- Library lists make room for larger text. In the masonry view, items without artwork show the title once.
 
 ## Install with Flatpak
 
@@ -23,9 +23,9 @@ Open JMS, enter your Jellyfin server address and sign in. The in-app update chec
 
 ## Try a GitHub prerelease
 
-The [Linux releases page](https://github.com/jim608/JMS-Linux/releases) also offers test builds for manual installation. The signed Flatpak update source serves `.51`. The [`0.12.1-jms.71` prerelease](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.71) is a separate download. Both use the same app ID, so choose which channel you want to use.
+The [Linux releases page](https://github.com/jim608/JMS-Linux/releases) also offers test builds for manual installation. The signed Flatpak update source serves `.51`. The [`0.12.1-jms.72` prerelease](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.72) is a separate download. Both use the same app ID, so choose which channel you want to use.
 
-For a fresh installation of `.71`, download the installer ending in `-x86_64-signed.flatpak`, `jms-release.gpg` and `SHA256SUMS.txt` from the release's **Assets** into the same directory. Run both checksum commands there, confirm the installer and public key both show `OK`, then run the install command.
+For a fresh installation of `.72`, download the installer ending in `-x86_64-signed.flatpak`, `jms-release.gpg` and `SHA256SUMS.txt` from the release's **Assets** into the same directory. Run both checksum commands there, confirm the installer and public key both show `OK`, then run the install command.
 
 ```sh
 echo 'e708e8459f4be5143ce6cfa20ca69a0b3a10b8ecc248b006354d36e57ecc02d3  jms-release.gpg' | sha256sum --check -
@@ -33,13 +33,13 @@ sha256sum --check --ignore-missing SHA256SUMS.txt
 ```
 
 ```sh
-flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.71-x86_64-signed.flatpak
+flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.72-x86_64-signed.flatpak
 ```
 
 This build uses GNOME Platform 50. Signature verification, standalone installation and reinstallation passed. In-place upgrades, GPU playback and audio on physical desktops are still unverified. For the older Arch and EndeavourOS packages, see the [.44 pacman and portable downloads](https://github.com/jim608/JMS-Linux/releases/tag/v0.11.1-jms.44) and the [archived instructions and screenshots](https://github.com/jim608/JMS-Linux/blob/76baf32d92b9f5638275285be31abab8b42875b2/README.md).
 
 ## Source and other platforms
 
-JMS is an independently maintained fork of [Fladder](https://github.com/DonutWare/Fladder), distributed under [GPLv3](https://github.com/jim608/JMS-Android/blob/f9bfcdb5aeb2747babc27f6383b57e3b54722443/LICENSE). Each release provides the corresponding app source, native dependency materials and license notices. To rebuild a specific release, use its source archives under **Assets**. [View the .71 app source](https://github.com/jim608/JMS-Android/tree/f9bfcdb5aeb2747babc27f6383b57e3b54722443). The shared app is developed on the [JMS-Android jms branch](https://github.com/jim608/JMS-Android/tree/jms).
+JMS is an independently maintained fork of [Fladder](https://github.com/DonutWare/Fladder), distributed under [GPLv3](https://github.com/jim608/JMS-Android/blob/6ff29bb9ec06a57daeea8ca95ca678e704b6792a/LICENSE). Each release provides the corresponding app source, native dependency materials and license notices. To rebuild a specific release, use its source archives under **Assets**. [View the .72 app source](https://github.com/jim608/JMS-Android/tree/6ff29bb9ec06a57daeea8ca95ca678e704b6792a). The shared app is developed on the [JMS-Android jms branch](https://github.com/jim608/JMS-Android/tree/jms).
 
 [Steam Deck test build and controller guide](https://github.com/jim608/JMS-SteamDeck) · [Windows](https://github.com/jim608/JMS-Desktop) · [Android](https://github.com/jim608/JMS-Android) · [Android TV](https://github.com/jim608/JMS-Android-TV)
