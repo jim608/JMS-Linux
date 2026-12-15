@@ -4,28 +4,57 @@
 
 JMS 是 Linux x86_64 的 Jellyfin 用戶端。連上自己的伺服器即可瀏覽媒體庫、播放影片與調整字幕。如果伺服器已設定 Seerr，也可以在 JMS 內點片、查看申請進度。
 
-## .72 介面與操作調整
+[開啟安裝頁](https://jim608.github.io/JMS-Linux/) · [GitHub 發行版本](https://github.com/jim608/JMS-Linux/releases) · [原始碼與授權](#原始碼與授權)
 
-- 首頁導覽列固定在上方，JMS 標誌不再遮住「繼續播放」。捲動時，影片內容不會蓋住導覽文字。
-- 在高解析度螢幕上變更顯示縮放時，JMS 會保留桌面導覽。手動選擇電視模式的設定仍然有效。
-- 放大字體後，媒體庫清單會為文字保留空間。瀑布流中沒有封面的影片只顯示一次片名。
+## 選擇 Flatpak 更新頻道
 
-## 安裝 Flatpak
+| 頻道 | 版本 | 安裝 |
+| --- | --- | --- |
+| 正式版 `stable` | 0.11.1-jms.51+56 | [JMS.flatpakref](https://jim608.github.io/JMS-Linux/JMS.flatpakref) |
+| 預發行版 `beta` | [0.12.1-jms.73+84](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.73) | [JMS-beta.flatpakref](https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref) |
 
-**一般使用**建議從 [JMS 安裝頁](https://jim608.github.io/JMS-Linux/) 開啟 `JMS.flatpakref`，它會加入 JMS 的簽署來源。也可以在已安裝 Flatpak 的 Linux 上執行以下指令。
+一般使用建議選正式版。想試用新版介面和 App 內的切換指引，請選預發行版。`.73` 首度提供有簽章的 `beta` 更新來源，預發行版可能仍有問題。兩個頻道都需要 Flatpak 和 GNOME Platform 50。
+
+**從 .72 單檔安裝的使用者**需要先安裝一次 `JMS-beta.flatpakref` 才能跟隨預發行頻道。舊的 `.72` 安裝檔也使用 `stable` 分支，分支名稱無法證明已設定哪一個更新來源。原有正式版不會自動轉到預發行版。
+
+兩個分支共用 App ID `com.jim608.jms` 和本機資料。切換前請先停止播放、離開一起看並關閉 JMS，備份 `~/.var/app/com.jim608.jms/`。切回較舊版本時，設定和資料可能不相容。請勿同時執行兩個版本。
+
+## 安裝與更新
+
+在軟體中心開啟上方選定的 `.flatpakref`，確認來源和權限後安裝。以下是個人帳戶的終端機操作範例。請依所選頻道執行，首次開啟後輸入 Jellyfin 伺服器網址並登入。
+
+**正式版**
 
 ```sh
 flatpak install --user https://jim608.github.io/JMS-Linux/JMS.flatpakref
-flatpak run com.jim608.jms
+flatpak run --branch=stable com.jim608.jms
 ```
 
-開啟 JMS 後，輸入自己的 Jellyfin 伺服器網址並登入。App 內的更新檢查只查目前安裝所使用的 Flatpak 來源。有可用更新時，依系統提示確認安裝。
+**預發行版**
 
-## 試用 GitHub 預發行版
+```sh
+flatpak install --user https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref
+flatpak run --branch=beta com.jim608.jms
+```
 
-[Linux 發行列表](https://github.com/jim608/JMS-Linux/releases)另提供手動安裝的測試版本。Flatpak 簽署來源供應 `.51`，GitHub 上的 [`0.12.1-jms.72` 預發行版](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.72)需另行下載。兩者使用相同的 App ID，請先選定要使用的更新管道。
+兩個分支都已安裝時，只需變更預設啟動的分支。以下以預發行版為例，切回正式版時把 `beta` 改為 `stable`。
 
-要在新安裝中試用 `.72`，請從該版 **Assets** 下載檔名結尾為 `-x86_64-signed.flatpak` 的安裝檔、`jms-release.gpg` 與 `SHA256SUMS.txt`，放在同一個資料夾。在該資料夾執行以下兩行校驗指令，確認安裝檔和公鑰均顯示 `OK`，再執行安裝指令。
+```sh
+flatpak make-current --user com.jim608.jms beta
+```
+
+更新指定分支時請選擇對應的一行。已安裝的其他分支仍可各自更新。
+
+```sh
+flatpak update --user com.jim608.jms//stable
+flatpak update --user com.jim608.jms//beta
+```
+
+在 `.73` 的「設定 → 關於 → JMS Flatpak 更新」可查看執行中的分支、檢查目前來源的更新，或選擇「切換至…」。確認後由系統開啟安裝檔，請在軟體中心完成操作並重新開啟 JMS。若尚未收到更新資訊，可稍後重試或到軟體中心確認。若系統沒有開啟安裝程式，可複製對應的終端機指令。只有更新目前分支時才使用 App 內的 Flatpak 更新提示。
+
+## 單檔安裝與舊版
+
+如需手動安裝，從 [.73 的發行頁](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.73) 下載 `-x86_64-signed.flatpak`、`jms-release.gpg` 和 `SHA256SUMS.txt` 到同一資料夾。請在該資料夾執行以下檢查。確認安裝檔和公鑰都顯示 `OK` 再繼續。
 
 ```sh
 echo 'e708e8459f4be5143ce6cfa20ca69a0b3a10b8ecc248b006354d36e57ecc02d3  jms-release.gpg' | sha256sum --check -
@@ -33,13 +62,19 @@ sha256sum --check --ignore-missing SHA256SUMS.txt
 ```
 
 ```sh
-flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.72-x86_64-signed.flatpak
+flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.73-x86_64-signed.flatpak
 ```
 
-此版使用 GNOME Platform 50，已驗證簽章、獨立安裝及重裝。實體桌面原地升級、GPU 與音效仍待驗證。舊版 Arch／EndeavourOS 使用者可查閱 [.44 的 pacman 套件及可攜式版本](https://github.com/jim608/JMS-Linux/releases/tag/v0.11.1-jms.44)與[當時的安裝指南及畫面](https://github.com/jim608/JMS-Linux/blob/76baf32d92b9f5638275285be31abab8b42875b2/README.md)。
+- [.72 預發行版](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.72) · [.72 App 原始碼](https://github.com/jim608/JMS-Android/tree/6ff29bb9ec06a57daeea8ca95ca678e704b6792a)
+- Arch／EndeavourOS 舊版可查閱 [.44 pacman 套件與可攜版](https://github.com/jim608/JMS-Linux/releases/tag/v0.11.1-jms.44) 和[安裝指南與畫面](https://github.com/jim608/JMS-Linux/blob/76baf32d92b9f5638275285be31abab8b42875b2/README.md)。原生套件不會自動轉成 Flatpak。
 
-## 原始碼與其他平台
+實體桌面與 Steam Deck 上的升級、舊版資料相容性、系統確認視窗、GPU 播放和音效仍待實機驗證。
 
-JMS 獨立維護，基於 [Fladder](https://github.com/DonutWare/Fladder)，以 [GPLv3](https://github.com/jim608/JMS-Android/blob/6ff29bb9ec06a57daeea8ca95ca678e704b6792a/LICENSE) 發布。各版 Release 提供對應 App 原始碼、原生依賴材料及授權。需要重建該版時，請使用 **Assets** 裡的來源附件。[查看 .72 的 App 原始碼](https://github.com/jim608/JMS-Android/tree/6ff29bb9ec06a57daeea8ca95ca678e704b6792a)。共用 App 開發位於 [JMS-Android 的 jms 分支](https://github.com/jim608/JMS-Android/tree/jms)。
+## 原始碼與授權
 
-[Steam Deck 專用測試包與手把說明](https://github.com/jim608/JMS-SteamDeck) · [Windows](https://github.com/jim608/JMS-Desktop) · [Android](https://github.com/jim608/JMS-Android) · [Android TV](https://github.com/jim608/JMS-Android-TV)
+JMS 基於 [Fladder](https://github.com/DonutWare/Fladder) 獨立維護，以 [GPLv3](https://github.com/jim608/JMS-Android/blob/810f590e5e355c5500aff7164b875b3308eb0c04/LICENSE) 發布。共用 App 開發位於 [JMS-Android 的 jms 分支](https://github.com/jim608/JMS-Android/tree/jms)。
+
+- [.73 對應 App 原始碼](https://github.com/jim608/JMS-Android/tree/810f590e5e355c5500aff7164b875b3308eb0c04) · [.73 原始碼、原生相依套件材料與授權附件](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.73)
+- [.51 完整對應來源、重建工具與授權](https://jim608.github.io/JMS-Linux/#sources) · [.51 來源清單與 SHA256](https://jim608.github.io/JMS-Linux/sources.json) · [公開驗證金鑰](https://jim608.github.io/JMS-Linux/flatpak/repo/jms-release.gpg)
+
+[Steam Deck 測試包與手把說明](https://github.com/jim608/JMS-SteamDeck) · [Windows](https://github.com/jim608/JMS-Desktop) · [Android](https://github.com/jim608/JMS-Android) · [Android TV](https://github.com/jim608/JMS-Android-TV)

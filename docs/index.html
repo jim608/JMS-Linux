@@ -1,1 +1,325 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JMS Linux / Steam Deck</title><main><h1>JMS 0.11.1-jms.51（build 56）</h1><p>Linux 與 Steam Deck 共用 com.jim608.jms、stable 與同一簽章更新來源。</p><p><a href="JMS.flatpakref">安裝／加入更新來源（.flatpakref）</a> · <a href="flatpak/repo/JMS-Linux-0.11.1-jms.51-x86_64-signed.flatpak">下載 signed Flatpak 安裝包</a> · <a href="flatpak/repo/jms-release.gpg">公開驗證金鑰</a></p><p>需要 GNOME Platform 50。簽章與套件 gate 的驗證不等於實體 Steam Deck、硬體影音、真人登入或更新同意視窗已驗收；實際 Portal 更新／拒絕與舊 unsigned origin 遷移仍須獨立測試。此處不宣稱 signed-to-signed 或舊版 UI 自動遷移已通過。</p><h2>相同版本的完整對應來源與授權材料</h2><p>來源免費匿名下載，位於同一公開 GitHub 庫的 source-assets 路徑。原始授權內容保留在來源封存與 native source manifest。多段 native archive 須依 sources.json 順序合併，再驗證完整 SHA256；可下載各段後以 <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/reconstruct_sources.py">reconstruct_sources.py</a> 執行離線重建。</p><ul><li>app-source: <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-0.11.1-jms.51-source.zip">JMS-0.11.1-jms.51-source.zip</a> </li><li>native-source: <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part001">JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part001</a> <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part002">JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part002</a> <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part003">JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part003</a> <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part004">JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part004</a> </li><li>source-license-manifest: <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/flatpak-native-sources.json">flatpak-native-sources.json</a> </li></ul><p><a href="sources.json">來源大小、各段與完整 SHA256</a></p><p>Previous signed installer: <a href="flatpak/repo/JMS-Linux-0.11.1-jms.50-x86_64-signed.flatpak">0.11.1-jms.50</a>.</p></main></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Install JMS for Linux and Steam Deck from the signed stable or beta Flatpak channel.">
+  <title>JMS for Linux · 安裝與更新</title>
+  <style>
+    :root {color-scheme:dark; --bg:#0b1017; --panel:#141c27; --line:#2a3441; --quiet:#adb9c9; --ice:#a3edf1; --ink:#f5f8fc; font: 16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;}
+    * {box-sizing:border-box}
+    html[lang="en"] [lang="zh-Hant"], html[lang="zh-Hant"] [lang="en"] {display:none}
+    body {margin:0; color:var(--ink); background:radial-gradient(ellipse 100% 40% at 70% 0,#17243a 0,transparent 90%),var(--bg)}
+    body, summary, code {overflow-wrap:anywhere}
+    a {color:var(--ice);text-underline-offset:.25em;text-decoration-thickness:1px}
+    a:hover {color:white}
+    button,summary {color:inherit;font:inherit; cursor:pointer}
+    button {background:none;border:0}
+    :focus-visible {outline:3px solid #ffe4a6;outline-offset:4px;border-radius:6px}
+    svg {vertical-align:middle;flex-shrink:0}
+    main,header,footer {width:min(1056px,90%);margin-inline:auto}
+    header,footer,.links,.brand,.languages,.row,.badge,.action,.hero,.command {display:flex;align-items:center}
+    header,footer,.row,.command {justify-content:space-between}
+    header {min-height:80px;gap:12px}
+    .brand {font-size:1.4rem;gap:10px;letter-spacing:-.055em;font-weight:850}
+    .languages {gap:2px; border:1px solid #455164; border-radius:32px;padding:3px}
+    .languages button {padding:7px 15px;border-radius:24px;color:var(--quiet);font-size:.875rem;font-weight:650}
+    .languages [aria-pressed="true"] {background:#344154;color:#fff}
+    .languages button:hover {color:#fff}
+    .hero {isolation:isolate;position:relative;overflow:hidden;padding:clamp(24px,4vw,52px);border-radius:26px;min-height:280px;background:#15223a;border:1px solid #354461}
+    .hero svg {position:absolute;right:0;top:0;width:70%;height:100%;z-index:-2}
+    .hero::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#15223a 0% 30%,#15223ae8 36%,transparent 67%)}
+    .hero div {max-width:52%}
+    .kicker {display:block;color:var(--ice);font-size:.75rem;letter-spacing:.15em;font-weight:750}
+    h1,h2,h3,p {margin:0}
+    h1 {font-size:clamp(2.45rem,5.4vw,4rem);line-height:1.08;letter-spacing:-.055em;margin:.18em 0}
+    h2 {font-size:1.5rem;line-height:1.3;letter-spacing:-.03em;margin:36px 0 16px}
+    h3 {font-size:1.28rem;letter-spacing:-.02em}
+    p {color:var(--quiet)}
+    .hero p {font-size:1.07rem;max-width:395px;color:#e4ecfa}
+    .channels {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    article {--accent:var(--ice);display:flex;flex-direction:column;min-width:0;border:1px solid #364852;border-radius:20px;background:linear-gradient(145deg,#172934, var(--panel) 65%);padding:clamp(18px,2.5vw,28px)}
+    article.beta {--accent:#d3c3ff;border-color:#443f59;background:linear-gradient(145deg,#23243b,var(--panel) 65%)}
+    .row {gap:12px;flex-wrap:wrap}
+    .badge {color:var(--accent);font:600 .89rem ui-monospace,Consolas,monospace;gap:8px}
+    .badge:before {content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+    .version {font-size:.85rem;color:var(--quiet);font-variant-numeric:tabular-nums}
+    article h3 {font-size:1.65rem;margin:.5em 0 .15em}
+    article p {flex:1;margin-bottom:1.2em}
+    .action {justify-content:center;gap:9px;background:var(--accent);color:#0e1c2c;border-radius:12px;padding:12px 10px;font-weight:750;text-decoration:none;min-height:48px}
+    .action:hover {filter:brightness(1.08);color:#000}
+    article summary {margin-top:6px;color:var(--accent);font-size:.92rem}
+    article details {margin-bottom:-10px}
+    article:has(details[open]) p {flex:none}
+    .channels:has(details[open]) {align-items:start}
+    summary {font-weight:630;padding:14px 4px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.4em}
+    summary::-webkit-details-marker{display:none}
+    summary::after {content:"+";font:400 1.3rem/1.3 system-ui;color:var(--quiet)}
+    details[open]>summary::after {content:"−"}
+    .hint {margin:18px 4px 0;font-size:.96rem}
+    .hint strong {color:#fff}
+    code {color:#e4eef8;font: .88rem/1.6 ui-monospace,"Cascadia Code",monospace;white-space:normal}
+    .command {gap:8px;background:#0b111b;border:1px solid #314051;padding:10px 9px 10px 14px;border-radius:12px;margin:6px 0 14px}
+    .command button {border-radius:8px;background:#243346;color:#d8faff;font-size:.84rem;min-height:44px;min-width:56px;padding:0 10px;font-weight:650}
+    .command button:hover {background:#374860}
+    .command code {user-select:all;min-width:0}
+    .command button,.command small {flex-shrink:0}
+    article details b {font-size:.92rem}
+    .help {border-top:1px solid var(--line)}
+    .help details {border-bottom:1px solid var(--line)}
+    .help summary {padding:17px 4px;font-size:1.04rem}
+    .help p {margin:0 4px 16px;max-width:84ch}
+    .links {flex-wrap:wrap;column-gap:18px;row-gap:6px}
+    .links a {padding-block:4px}
+    .sources {font-size:.94rem}
+    .sources h3 {font-size:1.02rem;margin:1.3em 0 .3em}
+    .sources p {margin:.7em 0}
+    .sources .links {gap:4px 16px}
+    footer {border-top:1px solid var(--line);margin-top:32px;gap:16px;padding:18px 0 34px;flex-wrap:wrap;font-size:.9rem}
+    footer a {color:var(--quiet)}
+    @media(max-width:760px) {
+      .hero {min-height:300px;padding-bottom:120px;align-items:start}
+      .hero div,.hero p {max-width:100%}
+      .hero svg {top:auto;bottom:0;width:100%;height:68%}
+      .hero::after {background:linear-gradient(#15223a 0 31%,#15223adb 46%,transparent 75%)}
+      .channels {grid-template-columns:1fr;gap:14px}
+      header {min-height:68px}
+      .languages button {font-size:.82rem;padding:7px 10px}
+      .hero p {font-size:1rem}
+      h2 {margin:28px 0 12px}
+      .command {align-items:flex-start}
+    }
+    @media(max-width:390px) {
+      .hero {padding:20px 16px 106px}
+      h1 {font-size:2.1rem}
+      .hero svg {height:60%}
+      .hero::after {background:linear-gradient(#15223a 0 40%,#15223add 54%,transparent 80%)}
+      .languages button {font-size:.79rem;padding-inline:8px}
+      .brand {gap:6px}
+      .version {font-size:.78rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg role="presentation" aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#a3edf1"/><path fill="#0d1926" d="M10 8a2 2 0 0 1 3-1.7l13 7.9a2 2 0 0 1 0 3.4l-16 9.5Zm9 17 8-4.7V24l-8 4.8Z"/></svg>JMS</div>
+    <div class="languages" role="group" aria-label="語言 / Language">
+      <button type="button" data-lang="zh-Hant" aria-pressed="true">繁體中文</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <svg viewBox="0 0 760 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#27356f"/><stop offset=".31" stop-color="#885f9b"/><stop offset=".58" stop-color="#ef9886"/><stop offset=".77" stop-color="#ffc894"/></linearGradient>
+          <radialGradient id="aura"><stop stop-color="#ffe5ab" stop-opacity=".94"/><stop offset=".46" stop-color="#ffab70" stop-opacity=".48"/><stop offset="1" stop-color="#ff9560" stop-opacity="0"/></radialGradient>
+          <linearGradient id="water" x2="0" y2="1"><stop stop-color="#f49083"/><stop offset=".3" stop-color="#935d88"/><stop offset="1" stop-color="#213557"/></linearGradient>
+          <path id="pine" d="M0 0 -4 14 -2 13 -7 22 -4 21 -10 32 -6 31 -13 42 13 42 6 31 10 32 4 21 7 22 2 13 4 14Z"/>
+          <g id="grove"><use href="#pine"/><use href="#pine" transform="translate(16 -18) scale(1.5)"/><use href="#pine" transform="translate(35 -8) scale(1.3)"/><use href="#pine" transform="translate(52 3)"/></g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H760V320H0Z"/><circle cx="503" cy="143" r="205" fill="url(#aura)"/>
+        <circle cx="503" cy="143" r="53" fill="#ffebbc"/>
+        <g stroke="#ffdfce" opacity=".42" stroke-linecap="round">
+          <path d="M370 141h108m-82 4h45m73 13h118m-78-6h94M282 103h87m-128 6h92M591 74h54m-64 4h32"/>
+        </g>
+        <path fill="#996586" d="m0 156 112-48 52 29 71-57 75 50 47-16 22 10 69 51 61 4 65-46 47 14 34-34 42 13 63-41v142H0Z"/>
+        <path fill="#594d7f" d="m0 144 189-52 68 17 23-9 51 55 43 3 54 23 36 5 36 13 61-23 94-38 41 6 64-33v111H0Z"/>
+        <path fill="#373d6d" d="M0 143 138 97l42 40 16-8 32 9 59 34 70 11 85 28h102l50-13 54-28 52-19 60-33v102H0Z"/>
+        <path fill="url(#water)" d="M0 213H760V320H0Z"/>
+        <path stroke="#ffd3a6" stroke-linecap="round" stroke-width="2" opacity=".69" d="M452 217h103m-95 3h68m-49 4h53m-73 4h35m4 0h40m-64 4h45m-17 5h33m-71 2h26m-13 6h39m-15 4h24m-59 5h15m7 4h22m-6 10h21m-46 7h26m-32 9h15m5 2h36m-25 8h11m-59 9h45"/>
+        <path stroke="#f7b1c4" opacity=".42" d="M296 227h108m138 6h73m-216 11h54m93 11h47m-189 7h34m-111 6h59m145 14h123m-228 12h49m80 20h58"/>
+        <g fill="#252e53"><path d="m0 220 96-41 174-6 100 19 108 23-145 7 91 17-248 3L0 288Z"/><path d="M760 155 669 193 528 216l232 6Z"/><use href="#grove" transform="translate(605 183) scale(.58)"/><use href="#grove" transform="translate(644 160) scale(.85)"/></g>
+        <g fill="#172440"><path d="M760 156 717 174 623 213 570 234 760 244Z"/><use href="#grove" transform="translate(667 141) scale(1.4)"/><use href="#grove" transform="translate(623 181) scale(.85)"/><use href="#grove" transform="translate(592 204) scale(.6)"/><path d="M0 198 326 237 445 273 0 295Z"/><use href="#grove" transform="translate(284 188) scale(1.4)"/><use href="#grove" transform="translate(352 222) scale(.75)"/></g>
+        <g fill="#101c32"><path d="M0 245 265 265 458 320H0ZM760 191 704 228 627 263 593 290 534 320H760Z"/><use href="#grove" transform="translate(700 139) scale(2.5)"/><use href="#grove" transform="translate(634 203) scale(1.6)"/><use href="#grove" transform="translate(572 265) scale(.95)"/><use href="#grove" transform="translate(245 122) scale(3.5)"/><use href="#grove" transform="translate(391 260) scale(1.35)"/></g>
+        <path fill="none" stroke="#2c2d58" stroke-width="2.5" stroke-linecap="round" d="m373 75 7 5 9-4m12 10 6 4 7-4m-60 2 5 3 5-3"/>
+      </svg>
+      <div>
+        <span class="kicker">FLATPAK · X86_64</span>
+        <h1>JMS for Linux</h1>
+        <p><span lang="zh-Hant">在桌機和 Steam Deck 上瀏覽你的 Jellyfin 媒體庫，從上次停下的地方繼續看。</span><span lang="en">Browse your Jellyfin library and pick up where you left off on Linux or Steam Deck.</span></p>
+      </div>
+    </section>
+    <h2><span lang="zh-Hant">選擇更新頻道</span><span lang="en">Choose your update channel</span></h2>
+    <div class="channels">
+      <article class="stable">
+        <div class="row"><span class="badge">stable</span><span class="version" data-version="stable">0.11.1-jms.51+56</span></div>
+        <h3><span lang="zh-Hant">正式版</span><span lang="en">Stable</span></h3>
+        <p><span lang="zh-Hant">適合日常使用。已從正式版來源安裝的使用者可繼續沿用目前的更新設定。</span><span lang="en">Recommended for everyday use. Existing stable installs keep their current update settings.</span></p>
+        <a class="action" href="JMS.flatpakref"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span lang="zh-Hant">安裝正式版</span><span lang="en">Install Stable</span></a>
+        <details>
+          <summary><span lang="zh-Hant">個人帳戶的終端機指令</span><span lang="en">Per-user terminal commands</span></summary>
+          <b><span lang="zh-Hant">首次安裝</span><span lang="en">First install</span></b>
+          <div class="command"><code>flatpak install --user https://jim608.github.io/JMS-Linux/JMS.flatpakref</code></div>
+          <b><span lang="zh-Hant">啟動此分支</span><span lang="en">Run this branch</span></b>
+          <div class="command"><code>flatpak run --branch=stable com.jim608.jms</code></div>
+          <b><span lang="zh-Hant">更新此分支</span><span lang="en">Update this branch</span></b>
+          <div class="command"><code>flatpak update --user com.jim608.jms//stable</code></div>
+          <b><span lang="zh-Hant">兩個分支都已安裝時，設為預設值</span><span lang="en">Make default if both branches are installed</span></b>
+          <div class="command"><code>flatpak make-current --user com.jim608.jms stable</code></div>
+        </details>
+      </article>
+      <article class="beta">
+        <div class="row"><span class="badge">beta</span><span class="version" data-version="beta">0.12.1-jms.73+84</span></div>
+        <h3><span lang="zh-Hant">預發行版</span><span lang="en">Beta</span></h3>
+        <p><span lang="zh-Hant">搶先體驗新版介面和頻道切換功能。預發行版可能仍有問題。</span><span lang="en">Try the new interface and channel controls early. Beta builds may have bugs.</span></p>
+        <a class="action" href="JMS-beta.flatpakref"><svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span lang="zh-Hant">安裝預發行版</span><span lang="en">Install Beta</span></a>
+        <details>
+          <summary><span lang="zh-Hant">個人帳戶的終端機指令</span><span lang="en">Per-user terminal commands</span></summary>
+          <b><span lang="zh-Hant">首次安裝</span><span lang="en">First install</span></b>
+          <div class="command"><code>flatpak install --user https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref</code></div>
+          <b><span lang="zh-Hant">啟動此分支</span><span lang="en">Run this branch</span></b>
+          <div class="command"><code>flatpak run --branch=beta com.jim608.jms</code></div>
+          <b><span lang="zh-Hant">更新此分支</span><span lang="en">Update this branch</span></b>
+          <div class="command"><code>flatpak update --user com.jim608.jms//beta</code></div>
+          <b><span lang="zh-Hant">兩個分支都已安裝時，設為預設值</span><span lang="en">Make default if both branches are installed</span></b>
+          <div class="command"><code>flatpak make-current --user com.jim608.jms beta</code></div>
+        </details>
+      </article>
+    </div>
+    <p class="hint"><strong><span lang="zh-Hant">之前用 .72 單檔安裝？</span><span lang="en">Installed the .72 bundle?</span></strong>
+      <span lang="zh-Hant">請先備份資料，再安裝一次 <code>JMS-beta.flatpakref</code> 加入預發行頻道。舊版不會自動切換。</span><span lang="en">Back up your data, then install <code>JMS-beta.flatpakref</code> once to join Beta. Older bundles do not switch automatically.</span></p>
+    <section id="help">
+      <h2><span lang="zh-Hant">安裝與切換</span><span lang="en">Installation and switching</span></h2>
+      <div class="help">
+        <details>
+          <summary><span lang="zh-Hant">第一次使用 JMS</span><span lang="en">Getting started with JMS</span></summary>
+          <p><span lang="zh-Hant">請先安裝 Flatpak。點選上方安裝按鈕後，在軟體中心開啟下載的 <code>.flatpakref</code>。確認簽署來源與權限後完成安裝，並依提示安裝 GNOME Platform 50。</span><span lang="en">Install Flatpak first. Choose a channel above and open the downloaded <code>.flatpakref</code> in your software center. Review the signed source and permissions, then install GNOME Platform 50 if prompted.</span></p>
+          <p><span lang="zh-Hant">開啟 JMS，輸入自己的 Jellyfin 伺服器網址並登入。若系統無法開啟安裝檔，可展開所選頻道下的指令，在終端機執行。</span><span lang="en">Open JMS, enter your Jellyfin server address and sign in. If your system cannot open the file, expand the terminal commands for your channel.</span></p>
+        </details>
+        <details>
+          <summary><span lang="zh-Hant">如何切換頻道並保留資料？</span><span lang="en">How do I switch channels and protect my data?</span></summary>
+          <p><span lang="zh-Hant">兩個分支使用同一個 App ID <code>com.jim608.jms</code>，共用本機資料。先停止播放、離開一起看並關閉 JMS，備份 <code>~/.var/app/com.jim608.jms/</code>。較舊版本可能無法讀取新版設定。請勿同時執行兩個版本。</span><span lang="en">Both branches share app ID <code>com.jim608.jms</code> and local data. Stop playback, leave any watch room, close JMS and back up <code>~/.var/app/com.jim608.jms/</code>. Older versions may not read newer settings. Avoid running both versions at once.</span></p>
+          <p><span lang="zh-Hant">尚未安裝目標分支時，請安裝該分支的 <code>.flatpakref</code>。兩個分支都已安裝時，在上方目標頻道展開指令，執行 <code>make-current</code> 切換預設啟動版本。舊的 .72 單檔也使用 stable 分支，光看分支名稱無法辨識更新來源。</span><span lang="en">Install the target branch via its <code>.flatpakref</code> once. If both branches are already installed, use the target channel’s <code>make-current</code> command above to change which one launches by default. The .72 bundle also used the stable branch, so its name alone cannot identify the update source.</span></p>
+        </details>
+        <details>
+          <summary><span lang="zh-Hant">在 App 內檢查更新</span><span lang="en">Checking for updates in the app</span></summary>
+          <p><span lang="zh-Hant">從 .73 起，可在「設定 → 關於 → JMS Flatpak 更新」查看執行中分支，或選擇「切換至…」。確認後請在軟體中心完成操作，再重新啟動 JMS。</span><span lang="en">Starting with .73, open Settings → About → JMS Flatpak updates to view your running branch or choose “Switch to…”. Confirm, finish the installation in the software center and reopen JMS.</span></p>
+          <p><span lang="zh-Hant">App 只檢查目前安裝的更新來源。若尚未收到更新資訊，請稍後重試或至軟體中心查看。也可以使用上方對應的 <code>flatpak update</code> 指令更新指定分支。</span><span lang="en">JMS checks the source for your current installation. If no result arrives, try again later or check the software center. To update a specific branch, run its <code>flatpak update</code> command above.</span></p>
+        </details>
+        <details>
+          <summary><span lang="zh-Hant">Steam Deck、舊版 Arch 套件與支援範圍</span><span lang="en">Steam Deck, older Arch packages and support</span></summary>
+          <p><span lang="zh-Hant">Steam Deck 可在桌面模式使用上述 Flatpak 指令。另有</span><span lang="en">In Steam Deck Desktop Mode, use the Flatpak commands above. See the separate</span> <a href="https://github.com/jim608/JMS-SteamDeck"><span lang="zh-Hant">掌機測試包與手把指南</span><span lang="en">Steam Deck test build and controller guide</span></a><span lang="zh-Hant">。</span><span lang="en">.</span></p>
+          <p><span lang="zh-Hant">Arch／EndeavourOS 舊版原生套件不會自動轉成 Flatpak。</span><span lang="en">Older Arch and EndeavourOS packages do not migrate automatically to Flatpak.</span> <a href="https://github.com/jim608/JMS-Linux/releases/tag/v0.11.1-jms.44"><span lang="zh-Hant">.44 pacman 套件與可攜版</span><span lang="en">.44 pacman and portable packages</span></a> · <a href="https://github.com/jim608/JMS-Linux/blob/76baf32d92b9f5638275285be31abab8b42875b2/README.md"><span lang="zh-Hant">舊版安裝指南</span><span lang="en">Archived instructions</span></a></p>
+          <p><span lang="zh-Hant">實體桌面與 Steam Deck 的原地升級、資料相容性、系統更新對話框、GPU 播放和音效仍待驗證。</span><span lang="en">In-place upgrades, data compatibility, system update dialogs, GPU playback and audio still need testing on physical desktops and Steam Deck.</span></p>
+        </details>
+      </div>
+    </section>
+    <section id="sources" class="sources">
+      <h2><span lang="zh-Hant">原始碼與授權</span><span lang="en">Source and licensing</span></h2>
+      <p><span lang="zh-Hant">JMS 基於</span><span lang="en">JMS is an independently maintained fork of</span> <a href="https://github.com/DonutWare/Fladder">Fladder</a><span lang="zh-Hant"> 獨立維護，以 </span><span lang="en">, distributed under </span><a href="https://github.com/jim608/JMS-Android/blob/810f590e5e355c5500aff7164b875b3308eb0c04/LICENSE">GPLv3</a><span lang="zh-Hant"> 發布。對應原始碼和授權材料可免費下載。</span><span lang="en">. Corresponding source files and license materials are free to download.</span></p>
+      <h3><span lang="zh-Hant">預發行版</span><span lang="en">Beta</span> · <span data-version="beta">0.12.1-jms.73+84</span></h3>
+      <div class="links">
+        <a data-release="beta" href="https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.73"><span lang="zh-Hant">發行檔、完整來源與授權附件</span><span lang="en">Release files, complete source and license assets</span></a>
+        <a data-source="beta" href="https://github.com/jim608/JMS-Android/tree/810f590e5e355c5500aff7164b875b3308eb0c04"><span lang="zh-Hant">瀏覽 App 原始碼</span><span lang="en">Browse app source</span></a>
+        <a href="publication-beta.json"><span lang="zh-Hant">版本資訊</span><span lang="en">Release metadata</span></a>
+      </div>
+      <h3><span lang="zh-Hant">正式版</span><span lang="en">Stable</span> · <span data-version="stable">0.11.1-jms.51+56</span></h3>
+      <div class="links">
+        <a data-source="stable" href="https://github.com/jim608/JMS-Android/tree/5ce90eeadc7d466b58d066be194ef6124d87c9a5"><span lang="zh-Hant">瀏覽 App 原始碼</span><span lang="en">Browse app source</span></a>
+        <a href="publication.json"><span lang="zh-Hant">版本資訊</span><span lang="en">Release metadata</span></a>
+        <a href="flatpak/repo/jms-release.gpg"><span lang="zh-Hant">公開驗證金鑰</span><span lang="en">Public signing key</span></a>
+      </div>
+      <h3><span lang="zh-Hant">.51 對應來源與歷史安裝檔</span><span lang="en">.51 corresponding source and archived installers</span></h3>
+      <div class="links">
+        <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-0.11.1-jms.51-source.zip"><span lang="zh-Hant">App 原始碼 ZIP</span><span lang="en">App source ZIP</span></a>
+        <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/flatpak-native-sources.json"><span lang="zh-Hant">原生套件來源與授權</span><span lang="en">Native sources and licenses</span></a>
+        <a href="sources.json"><span lang="zh-Hant">來源大小與 SHA256</span><span lang="en">File sizes and SHA256</span></a>
+        <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/reconstruct_sources.py">reconstruct_sources.py</a>
+      </div>
+      <p><span lang="zh-Hant">請依 <code>sources.json</code> 順序下載四個分段，使用上方工具離線重建原生套件來源封存，並核對完整 SHA256。</span><span lang="en">Download all four parts in the order listed in <code>sources.json</code>. Reconstruct the native source archive offline with the script above and verify the full SHA256.</span></p>
+      <div class="links">
+        <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part001"><span lang="zh-Hant">原生來源 1/4</span><span lang="en">Native part 1/4</span></a>
+        <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part002"><span lang="zh-Hant">原生來源 2/4</span><span lang="en">Native part 2/4</span></a>
+        <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part003"><span lang="zh-Hant">原生來源 3/4</span><span lang="en">Native part 3/4</span></a>
+        <a href="https://raw.githubusercontent.com/jim608/JMS-Linux/jms/source-assets/0.11.1-jms.51%2B56/JMS-Linux-0.11.1-jms.51-flatpak-native-materials.tar.gz.part004"><span lang="zh-Hant">原生來源 4/4</span><span lang="en">Native part 4/4</span></a>
+      </div>
+      <div class="links">
+        <a href="flatpak/repo/JMS-Linux-0.11.1-jms.51-x86_64-signed.flatpak"><span lang="zh-Hant">.51 簽署安裝檔</span><span lang="en">.51 signed bundle</span></a>
+        <a href="flatpak/repo/JMS-Linux-0.11.1-jms.50-x86_64-signed.flatpak"><span lang="zh-Hant">.50 簽署安裝檔</span><span lang="en">.50 signed bundle</span></a>
+        <a href="https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.72"><span lang="zh-Hant">.72 預發行版</span><span lang="en">.72 prerelease</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/jim608/JMS-Linux">JMS for Linux · GitHub</a>
+    <nav class="links"><a href="https://github.com/jim608/JMS-SteamDeck">Steam Deck</a><a href="https://github.com/jim608/JMS-Desktop">Windows</a><a href="https://github.com/jim608/JMS-Android">Android</a><a href="https://github.com/jim608/JMS-Android-TV">Android TV</a></nav>
+  </footer>
+  <script>
+    const localeButtons = document.querySelectorAll('[data-lang]');
+    const url = new URL(location.href);
+    const preferred = url.searchParams.get('lang') || navigator.language;
+    function language(lang) {
+      document.documentElement.lang = lang;
+      document.title = lang === 'en' ? 'JMS for Linux · Install and update' : 'JMS for Linux · 安裝與更新';
+      localeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    }
+    localeButtons.forEach(button => button.addEventListener('click', () => {
+      language(button.dataset.lang);
+      url.searchParams.set('lang', button.dataset.lang);
+      history.replaceState(null, '', url);
+    }));
+    language(/^zh/i.test(preferred) ? 'zh-Hant' : 'en');
+
+    document.querySelectorAll('.command').forEach(row => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-live', 'polite');
+      const label = (zh, en) => {
+        const make = (lang, text) => Object.assign(document.createElement('span'), {lang, textContent:text});
+        button.replaceChildren(make('zh-Hant', zh), make('en', en));
+      };
+      const reset = () => label('複製', 'Copy');
+      reset();
+      let timer;
+      button.addEventListener('click', async () => {
+        const code = row.querySelector('code');
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          label('已複製', 'Copied');
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          getSelection().removeAllRanges();
+          getSelection().addRange(range);
+          label('手動複製', 'Copy selection');
+        }
+        timer = setTimeout(reset, 2200);
+      });
+      row.append(button);
+    });
+
+    // Fixed installation links and archive references remain usable offline.
+    async function currentRelease(branch) {
+      const beta = branch === 'beta';
+      try {
+        const response = await fetch(beta ? 'publication-beta.json' : 'publication.json', {cache:'no-cache'});
+        if (!response.ok) return;
+        const data = await response.json();
+        const {versionName, versionCode, sourceCommit} = data;
+        const root = 'https://jim608.github.io/JMS-Linux/flatpak/';
+        if (data.schemaVersion !== 1 || data.appRef !== 'app/com.jim608.jms/x86_64/' + branch ||
+            data.originUrl !== root + (beta ? 'beta/' : 'repo/') ||
+            typeof versionName !== 'string' || !/^\d+\.\d+\.\d+-jms\.\d+$/.test(versionName) ||
+            !Number.isSafeInteger(versionCode) || versionCode < (beta ? 84 : 56) ||
+            typeof sourceCommit !== 'string' || !/^[a-f0-9]{40}$/.test(sourceCommit)) return;
+        document.querySelectorAll('[data-version="' + branch + '"]').forEach(node => {
+          node.textContent = versionName + '+' + versionCode;
+        });
+        document.querySelector('[data-source="' + branch + '"]').href =
+          'https://github.com/jim608/JMS-Android/tree/' + sourceCommit;
+        if (beta) document.querySelector('[data-release="beta"]').href =
+          'https://github.com/jim608/JMS-Linux/releases/tag/v' + versionName;
+      } catch {
+        // The checked-in version and source links are a matched fallback pair.
+      }
+    }
+    if (location.protocol !== 'file:') {
+      currentRelease('stable');
+      currentRelease('beta');
+    }
+  </script>
+</body>
+</html>
