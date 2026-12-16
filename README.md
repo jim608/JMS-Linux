@@ -11,9 +11,17 @@ JMS 是 Linux x86_64 的 Jellyfin 用戶端。連上自己的伺服器即可瀏�
 | 頻道 | 版本 | 安裝 |
 | --- | --- | --- |
 | 正式版 `stable` | 0.11.1-jms.51+56 | [JMS.flatpakref](https://jim608.github.io/JMS-Linux/JMS.flatpakref) |
-| 預發行版 `beta` | [0.12.1-jms.74+85](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.74) | [JMS-beta.flatpakref](https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref) |
+| 預發行版 `beta` | [0.12.1-jms.76+87](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.76) | [JMS-beta.flatpakref](https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref) |
 
-一般使用建議選正式版。從 `.73` 加入預發行頻道後，可直接更新到 `.74`。新版保留目前帳號偏好，從同一帳號的舊設定補上缺少的項目。之後變更渲染模式只會影響 JMS。兩個頻道都需要 Flatpak 和 GNOME Platform 50。
+已加入 beta 頻道的使用者可直接更新。兩個頻道都需要 Flatpak 和 GNOME Platform 50。
+
+## .76 遠端播放與一起看
+
+- 在電影或單集詳情選擇「在其他裝置播放」，即可指定同帳號的裝置開始播放或續播，再用手機暫停、繼續或跳轉。若對方正在播放影片，會先請你確認是否換片。
+- 在首頁「一起看」選片建房，或從電影、單集詳情直接建房。加入時可從清單挑選房間，也可輸入六位房號。
+- 房主可在播放中換片或切到下一集。房間面板會顯示本機相對於房間的播放時間差，播放時會自動校正偏差。
+- 請將兩端的 JMS 都更新到各自最新的預發行版。在接收端開啟「遠端遙控」中的「接受此帳號的遙控」，並讓 JMS 留在前景。
+- 同步觀影需要同一台 Jellyfin 伺服器的房間及影片播放權限。使用「一起看」時，遠端遙控會暫停。
 
 **從 .72 單檔安裝的使用者**需要先安裝一次 `JMS-beta.flatpakref` 才能跟隨預發行頻道。舊的 `.72` 安裝檔也使用 `stable` 分支，分支名稱無法證明已設定哪一個更新來源。原有正式版不會自動轉到預發行版。
 
@@ -50,11 +58,11 @@ flatpak update --user com.jim608.jms//stable
 flatpak update --user com.jim608.jms//beta
 ```
 
-在 `.74` 的「設定 → 關於 → JMS Flatpak 更新」可查看執行中的分支、檢查目前來源的更新，或選擇「切換至…」。確認後由系統開啟安裝檔，請在軟體中心完成操作並重新開啟 JMS。若尚未收到更新資訊，可稍後重試或到軟體中心確認。若系統沒有開啟安裝程式，可複製對應的終端機指令。只有更新目前分支時才使用 App 內的 Flatpak 更新提示。
+在 `.76` 的「設定 → 關於 → JMS Flatpak 更新」可查看執行中的分支、檢查目前來源的更新，或選擇「切換至…」。確認後由系統開啟安裝檔，請在軟體中心完成操作並重新開啟 JMS。若尚未收到更新資訊，可稍後重試或到軟體中心確認。若系統沒有開啟安裝程式，可複製對應的終端機指令。只有更新目前分支時才使用 App 內的 Flatpak 更新提示。
 
 ## 單檔安裝與舊版
 
-如需手動安裝，從 [.74 的發行頁](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.74) 下載 `-x86_64-signed.flatpak`、`jms-release.gpg` 和 `SHA256SUMS.txt` 到同一資料夾。請在該資料夾執行以下檢查。確認安裝檔和公鑰都顯示 `OK` 再繼續。
+如需手動安裝，從 [.76 的發行頁](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.76) 下載 `-x86_64-signed.flatpak`、`jms-release.gpg` 和 `SHA256SUMS.txt` 到同一資料夾。請在該資料夾執行以下檢查。確認安裝檔和公鑰都顯示 `OK` 再繼續。
 
 ```sh
 echo 'e708e8459f4be5143ce6cfa20ca69a0b3a10b8ecc248b006354d36e57ecc02d3  jms-release.gpg' | sha256sum --check -
@@ -62,7 +70,7 @@ sha256sum --check --ignore-missing SHA256SUMS.txt
 ```
 
 ```sh
-flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.74-x86_64-signed.flatpak
+flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.76-x86_64-signed.flatpak
 ```
 
 - [.72 預發行版](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.72) · [.72 App 原始碼](https://github.com/jim608/JMS-Android/tree/6ff29bb9ec06a57daeea8ca95ca678e704b6792a)
@@ -72,9 +80,9 @@ flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-
 
 ## 原始碼與授權
 
-JMS 基於 [Fladder](https://github.com/DonutWare/Fladder) 獨立維護，以 [GPLv3](https://github.com/jim608/JMS-Android/blob/e475f619598d5e79e21e0350c71c8bdc0a769ac8/LICENSE) 發布。共用 App 開發位於 [JMS-Android 的 jms 分支](https://github.com/jim608/JMS-Android/tree/jms)。
+JMS 基於 [Fladder](https://github.com/DonutWare/Fladder) 獨立維護，以 [GPLv3](https://github.com/jim608/JMS-Android/blob/0a5032d9eee2c6d4520b64657c65f8471a590989/LICENSE) 發布。共用 App 開發位於 [JMS-Android 的 jms 分支](https://github.com/jim608/JMS-Android/tree/jms)。
 
-- [.74 對應 App 原始碼](https://github.com/jim608/JMS-Android/tree/e475f619598d5e79e21e0350c71c8bdc0a769ac8) · [.74 原始碼、原生相依套件材料與授權附件](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.74)
+- [.76 對應 App 原始碼](https://github.com/jim608/JMS-Android/tree/0a5032d9eee2c6d4520b64657c65f8471a590989) · [.76 原始碼、原生相依套件材料與授權附件](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.76)
 - [.51 完整對應來源、重建工具與授權](https://jim608.github.io/JMS-Linux/#sources) · [.51 來源清單與 SHA256](https://jim608.github.io/JMS-Linux/sources.json) · [公開驗證金鑰](https://jim608.github.io/JMS-Linux/flatpak/repo/jms-release.gpg)
 
 [Steam Deck 測試包與手把說明](https://github.com/jim608/JMS-SteamDeck) · [Windows](https://github.com/jim608/JMS-Desktop) · [Android](https://github.com/jim608/JMS-Android) · [Android TV](https://github.com/jim608/JMS-Android-TV)
