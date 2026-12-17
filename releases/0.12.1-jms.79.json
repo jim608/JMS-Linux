@@ -1,0 +1,77 @@
+{
+  "repository": "jim608/JMS-Linux",
+  "sourceRepository": "jim608/JMS-Android",
+  "sourceCommit": "af80076dd745b71eefa3da201e24af8d737d65bd",
+  "ciRunId": 49989476481,
+  "verificationCommit": "af80076dd745b71eefa3da201e24af8d737d65bd",
+  "ciArtifactSha256": "791d517417c28f69c288d455b6d0a9cdfce58cec12b90cb6df1645d020f16728",
+  "targetOstreeCommit": "36fa850490a75178d6200e08f7ea90631e5f1498e5eee9d886d9458074d34632",
+  "versionName": "0.12.1-jms.79",
+  "versionCode": 90,
+  "releaseTag": "v0.12.1-jms.79",
+  "prerelease": true,
+  "makeLatest": false,
+  "formalOriginChanged": false,
+  "branch": "beta",
+  "appRef": "app/com.jim608.jms/x86_64/beta",
+  "originUrl": "https://jim608.github.io/JMS-Linux/flatpak/beta/",
+  "signedBundle": "JMS-Linux-0.12.1-jms.79-x86_64-signed.flatpak",
+  "signatureReceiptSha256": "b18c45410da470f6d61d691a4b7d669d00560f904e900cc2a6d65cbde3bce5e0",
+  "assets": [
+    {
+      "name": "JMS-0.12.1-jms.79-source.zip",
+      "size": 91718861,
+      "sha256": "e2f8b40bb64559cd55f78aec3b12cd0be66ec580cd8f759608d32c4f8909d7ac"
+    },
+    {
+      "name": "JMS-Linux-0.12.1-jms.79-flatpak-native-materials.tar.gz",
+      "size": 34552042,
+      "sha256": "ba56df9e17fec4f9140b6043b299539b788e79dc6cbbebaba21547215f49cc94"
+    },
+    {
+      "name": "JMS-Linux-0.12.1-jms.79-flatpak-payload.tar.gz",
+      "size": 64654490,
+      "sha256": "92e05a830af7472b93750874fd1fbd7cb47137b744382df09209985479ae0925"
+    },
+    {
+      "name": "JMS-Linux-0.12.1-jms.79-x86_64-signed.flatpak",
+      "size": 48953368,
+      "sha256": "84ff31d514509d8466bd0c3f6c81dd199844a2af88b0f83c882ffc95ed9c990b"
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "size": 3145,
+      "sha256": "2bc7a71d978c18d3da18ad022ac40cd13cd34316acea3b0a0c4a611a06ed3671"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 983,
+      "sha256": "cdd562ebefbef74a6897712557079cfd73f10a29fd1c4b1cafd6a6ac0717ec5a"
+    },
+    {
+      "name": "SIGNATURE_VERIFICATION79.json",
+      "size": 1491,
+      "sha256": "b18c45410da470f6d61d691a4b7d669d00560f904e900cc2a6d65cbde3bce5e0"
+    },
+    {
+      "name": "flatpak-build-manifest.json",
+      "size": 3726,
+      "sha256": "fb623ac136a2c2e9c5d93d4de7129e28a92e4e9d68e200b742f15b2b085d7919"
+    },
+    {
+      "name": "flatpak-native-sources.json",
+      "size": 9698,
+      "sha256": "1af7243cacdf67aed0610fa4b4f97da3e045189e1083d83019ca1cecf692e523"
+    },
+    {
+      "name": "flatpak-verification.json",
+      "size": 19940,
+      "sha256": "91dae914efa941a0a495ef699066eba1fdc33758f83240ba7e754bec7ee3ac20"
+    },
+    {
+      "name": "jms-release.gpg",
+      "size": 1148,
+      "sha256": "e708e8459f4be5143ce6cfa20ca69a0b3a10b8ecc248b006354d36e57ecc02d3"
+    }
+  ]
+}
