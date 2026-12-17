@@ -11,15 +11,15 @@ JMS is a Jellyfin client for x86_64 Linux. Connect to your server to browse your
 | Channel | Version | Install |
 | --- | --- | --- |
 | Stable `stable` | 0.11.1-jms.51+56 | [JMS.flatpakref](https://jim608.github.io/JMS-Linux/JMS.flatpakref) |
-| Prerelease `beta` | [0.12.1-jms.78+89](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.78) | [JMS-beta.flatpakref](https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref) |
+| Prerelease `beta` | [0.12.1-jms.79+90](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.79) | [JMS-beta.flatpakref](https://jim608.github.io/JMS-Linux/JMS-beta.flatpakref) |
 
 If you already use the beta channel, update as usual. Both channels require Flatpak and GNOME Platform 50.
 
-## .78 Advanced diagnostics
+## .79 Playback and downloads
 
-- In Settings → About, enable basic reporting to access the separate Advanced diagnostics option. It stays off after an upgrade, and you can turn it off at any time.
-- Reports can help investigate slow screens, dropped frames, subtitle formats, decoder types and SyncPlay drift or reconnection issues.
-- Reports exclude titles, account names, room codes and device identifiers. Switching accounts or receivers requires fresh consent. Check that the receiver supports the new format before enabling this option.
+The Linux player fixes incorrect widescreen dimensions and texture handling. Steam Deck compatibility mode avoids shared OpenGL video textures and caps software textures at 1920 × 1080. Physical Deck flicker and playback stability still need verification.
+
+To download updates ahead of installation, see the [optional user timer](https://github.com/jim608/JMS-Android/blob/af80076dd745b71eefa3da201e24af8d737d65bd/flatpak/prefetch/README.md). It stays off by default and only downloads the selected installed branch while JMS is closed and the connection is explicitly unmetered. You choose when to install.
 
 **Installed .72 from a standalone bundle?** Install `JMS-beta.flatpakref` once to join the beta feed. The `.72` bundle also used the `stable` branch, so the branch name alone cannot identify your update source. Stable installations stay on their existing channel.
 
@@ -56,11 +56,11 @@ flatpak update --user com.jim608.jms//stable
 flatpak update --user com.jim608.jms//beta
 ```
 
-In `.78`, open **Settings → About → JMS Flatpak updates** to check the running branch, check the current source for updates, or choose **Switch to…**. Confirm to open the installer, finish in the software center and reopen JMS. If the update check has no result yet, try again later or use the software center. If the installer does not open, copy the suggested terminal command. In-app Flatpak update prompts only apply to your current branch.
+In `.79`, open **Settings → About → JMS Flatpak updates** to check the running branch, check the current source for updates, or choose **Switch to…**. Confirm to open the installer, finish in the software center and reopen JMS. If the update check has no result yet, try again later or use the software center. If the installer does not open, copy the suggested terminal command. In-app Flatpak update prompts only apply to your current branch.
 
 ## Standalone bundles and older releases
 
-For a manual installation, download the `-x86_64-signed.flatpak` file, `jms-release.gpg` and `SHA256SUMS.txt` from the [.78 release](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.78) into the same directory. Run the checks below there. Continue only if both the installer and the public key show `OK`.
+For a manual installation, download the `-x86_64-signed.flatpak` file, `jms-release.gpg` and `SHA256SUMS.txt` from the [.79 release](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.79) into the same directory. Run the checks below there. Continue only if both the installer and the public key show `OK`.
 
 ```sh
 echo 'e708e8459f4be5143ce6cfa20ca69a0b3a10b8ecc248b006354d36e57ecc02d3  jms-release.gpg' | sha256sum --check -
@@ -68,7 +68,7 @@ sha256sum --check --ignore-missing SHA256SUMS.txt
 ```
 
 ```sh
-flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.78-x86_64-signed.flatpak
+flatpak install --user --bundle --gpg-file=./jms-release.gpg ./JMS-Linux-0.12.1-jms.79-x86_64-signed.flatpak
 ```
 
 - [.72 prerelease](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.72) · [.72 app source](https://github.com/jim608/JMS-Android/tree/6ff29bb9ec06a57daeea8ca95ca678e704b6792a)
@@ -78,9 +78,9 @@ Physical desktop and Steam Deck upgrades, compatibility with older user data, sy
 
 ## Source and licensing
 
-JMS is an independently maintained fork of [Fladder](https://github.com/DonutWare/Fladder), distributed under [GPLv3](https://github.com/jim608/JMS-Android/blob/7411fd207ecf47bc74d0321bf65344c716d4ea86/LICENSE). The shared app is developed on the [JMS-Android jms branch](https://github.com/jim608/JMS-Android/tree/jms).
+JMS is an independently maintained fork of [Fladder](https://github.com/DonutWare/Fladder), distributed under [GPLv3](https://github.com/jim608/JMS-Android/blob/af80076dd745b71eefa3da201e24af8d737d65bd/LICENSE). The shared app is developed on the [JMS-Android jms branch](https://github.com/jim608/JMS-Android/tree/jms).
 
-- [.78 app source](https://github.com/jim608/JMS-Android/tree/7411fd207ecf47bc74d0321bf65344c716d4ea86) · [.78 source archives, native dependency materials and licenses](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.78)
+- [.79 app source](https://github.com/jim608/JMS-Android/tree/af80076dd745b71eefa3da201e24af8d737d65bd) · [.79 source archives, native dependency materials and licenses](https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.79)
 - [.51 full corresponding source, reconstruction tool and licensing](https://jim608.github.io/JMS-Linux/?lang=en#sources) · [.51 source manifest and SHA256](https://jim608.github.io/JMS-Linux/sources.json) · [Public verification key](https://jim608.github.io/JMS-Linux/flatpak/repo/jms-release.gpg)
 
 [Steam Deck test build and controller guide](https://github.com/jim608/JMS-SteamDeck) · [Windows](https://github.com/jim608/JMS-Desktop) · [Android](https://github.com/jim608/JMS-Android) · [Android TV](https://github.com/jim608/JMS-Android-TV)
