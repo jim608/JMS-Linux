@@ -7,13 +7,13 @@
     "sha256": "e708e8459f4be5143ce6cfa20ca69a0b3a10b8ecc248b006354d36e57ecc02d3"
   },
   "channel": "beta",
-  "versionCode": 92,
-  "versionName": "0.12.1-jms.81",
-  "sourceCommit": "d51eef29fa4640217ebaf721c8c1b37d6cc70027",
-  "targetOstreeCommit": "a12c48e584d088df6c6a181bc9076fee21ba9b3ffce97af377c255cce7107cfe",
-  "ciRunId": 50169308107,
-  "releaseTag": "v0.12.1-jms.81",
-  "sourceReleaseUrl": "https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.81",
-  "candidateSha256": "f61788aede12635190596ed47bc7eb051abdc752549b0a155782747a79961af0",
-  "repositorySha256": "dcc18264a67f57737f4603a5cf16b00a1a6938b7af1bfba6a943f1ae7f031075"
+  "versionCode": 93,
+  "versionName": "0.12.1-jms.82",
+  "sourceCommit": "f692b244de9307c272501ae834303418808a854f",
+  "targetOstreeCommit": "ef6ee17ccdf4572b9742429babeca718d2db872583827181c6263f6459d67405",
+  "ciRunId": 50242230459,
+  "releaseTag": "v0.12.1-jms.82",
+  "sourceReleaseUrl": "https://github.com/jim608/JMS-Linux/releases/tag/v0.12.1-jms.82",
+  "candidateSha256": "c1f99d9e9d098059d8ef51a24b71391d4a695e2a7e90a227c2f19e181c075905",
+  "repositorySha256": "fbdb741a54bf9a4fa701620467d4433c15b57f90b9155c2a34398a30d59f070c"
 }
